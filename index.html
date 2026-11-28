@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 [hidden]{display:none!important}
 
 /* ============ ESCENARIO: sobre → carta (scroll) ============ */
-:root{--cw:min(100vw, 50svh)}
+:root{--cw:min(100vw, 50svh);--qw:min(1vw, .5svh);--qh:.5svh}  /* 1% del ancho / alto de media carta */
 #escenario{position:relative;height:100svh}
 #escenario.abierto{height:440svh}
 .pegado{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1800px}
@@ -50,40 +50,33 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .listo .escena .vacio,.listo .escena.frente{opacity:1}
 .escena.frente{z-index:3;pointer-events:none}
 .escena.frente > img{inset:auto;left:12.2222%;top:53.125%;width:71.1111%;height:35.9375%}
-/* la carta: doblada en dos; la mitad de arriba se despliega */
+/* la carta: sale del sobre mostrando la tapa, se da la vuelta y crece hasta ser la página */
 .carta{position:absolute;z-index:2;left:50%;top:50%;width:var(--cw);height:100svh;margin:calc(100svh / -2) 0 0 calc(var(--cw) / -2);transform-style:preserve-3d;opacity:0;pointer-events:none;--s:1}
 .listo .carta{opacity:1;transition:opacity .5s}
 .carta.fija{pointer-events:auto}
-.hoja{position:absolute;left:0;width:100%;height:50%;transform-style:preserve-3d}
-.hoja.inf{top:50%}
-.hoja.sup{top:0;transform-origin:50% 100%;transform:translateZ(1px) rotateX(-180deg)}
-.hoja.inf,.cara{container-type:size;overflow:hidden;background:linear-gradient(rgba(239,229,215,.5),rgba(239,229,215,.5)),url(img/papel.webp) center/cover;box-shadow:0 26px 60px -24px rgba(60,25,40,calc(.5 * var(--s))),0 2px 6px rgba(60,25,40,calc(.12 * var(--s)))}
-.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.cara.fuera{transform:rotateX(180deg)}
-.hoja.inf::before,.cara::before{content:"";position:absolute;inset:3.2cqw;border:1px solid var(--oro-claro);pointer-events:none}
-.hoja.inf::before{top:0}.cara.dentro::before{bottom:0}
-.hoja.inf::after{content:"";position:absolute;left:0;right:0;top:0;height:5cqh;background:linear-gradient(rgba(90,55,45,.13),transparent);pointer-events:none}
-.cara.dentro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4cqh;background:linear-gradient(transparent,rgba(90,55,45,.08));pointer-events:none}
-.cara.dentro,.hoja.inf,.cara.fuera{display:flex;flex-direction:column;align-items:center;text-align:center}
-.cara.dentro{justify-content:flex-end;padding:0 8cqw 7cqh}
-.hoja.inf{justify-content:flex-start;padding:7cqh 8cqw 0}
-.flor-c{position:absolute;left:-14cqw;top:-8cqh;width:min(56cqw,300px);pointer-events:none}
-.c-anio{display:block;font:300 min(40cqw,38cqh)/.8 var(--serif);letter-spacing:-.03em;opacity:.55}
-.c-titulo{font:400 min(16cqw,15cqh)/1 var(--script);color:var(--ciruela);margin-top:-.55em;white-space:nowrap;position:relative}
-.c-acomp{margin-top:6cqh;font:italic 400 min(5.2cqw,5.6cqh)/1.5 var(--serif);color:var(--tinta)}
-.c-foto{position:relative;width:min(42cqw,40cqh)}
-.c-foto .marco{position:relative;aspect-ratio:3/3.7;padding:2.4cqw;border:1px solid var(--oro-claro);border-radius:999px 999px 8px 8px}
-.c-foto .marco::before{content:"";position:absolute;inset:1cqw;border:1px solid var(--oro);border-radius:999px 999px 6px 6px;opacity:.6}
+.tapa,.pagina{position:absolute;left:0;width:100%;overflow:hidden;background:linear-gradient(rgba(239,229,215,.5),rgba(239,229,215,.5)),url(img/papel.webp) center/cover;box-shadow:0 26px 60px -24px rgba(60,25,40,calc(.5 * var(--s))),0 2px 6px rgba(60,25,40,calc(.12 * var(--s)));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tapa{top:50%;height:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:calc(16 * var(--qh))}
+.pagina{top:0;height:100%;visibility:hidden}
+.tapa::before,.pagina::before{content:"";position:absolute;inset:calc(3.2 * var(--qw));border:1px solid var(--oro-claro);pointer-events:none}
+.mitad{position:absolute;left:0;width:100%;height:50%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.mitad.arriba{top:0;justify-content:flex-end;padding:0 calc(8 * var(--qw)) calc(3 * var(--qh))}
+.mitad.abajo{top:50%;justify-content:flex-start;padding:calc(4 * var(--qh)) calc(8 * var(--qw)) 0}
+.flor-c{position:absolute;left:calc(-14 * var(--qw));top:calc(-8 * var(--qh));width:min(calc(56 * var(--qw)),300px);pointer-events:none}
+.c-anio{display:block;font:300 min(calc(40 * var(--qw)),calc(38 * var(--qh)))/.8 var(--serif);letter-spacing:-.03em;opacity:.55}
+.c-titulo{font:400 min(calc(16 * var(--qw)),calc(15 * var(--qh)))/1 var(--script);color:var(--ciruela);margin-top:-.55em;white-space:nowrap;position:relative}
+.c-acomp{margin-top:calc(6 * var(--qh));font:italic 400 min(calc(5.2 * var(--qw)),calc(5.6 * var(--qh)))/1.5 var(--serif);color:var(--tinta)}
+.c-foto{position:relative;width:min(calc(38 * var(--qw)),calc(36 * var(--qh)))}
+.c-foto .marco{position:relative;aspect-ratio:3/3.7;padding:calc(2.4 * var(--qw));border:1px solid var(--oro-claro);border-radius:999px 999px 8px 8px}
+.c-foto .marco::before{content:"";position:absolute;inset:calc(1 * var(--qw));border:1px solid var(--oro);border-radius:999px 999px 6px 6px;opacity:.6}
 .c-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:999px 999px 4px 4px}
-.c-nombre{font:400 min(12.5cqw,12cqh)/1.15 var(--script);margin-top:3.5cqh;padding:0 .1em}
-.hoja.inf .carrera{margin-top:1cqh;font-size:min(3.9cqw,4cqh)}
-.hoja.inf .personal{margin-top:2.6cqh;font-size:min(5.4cqw,5.4cqh)}
-.cara.fuera{justify-content:center;padding-top:16cqh}
-.monograma{width:min(30cqw,34cqh);aspect-ratio:1;border-radius:50%;border:1px solid var(--oro);display:grid;place-items:center;position:relative}
+.c-nombre{font:400 min(calc(10.5 * var(--qw)),calc(10.5 * var(--qh)))/1.15 var(--script);white-space:nowrap;margin-top:calc(3 * var(--qh));padding:0 .1em}
+.mitad.abajo .carrera{margin-top:calc(1 * var(--qh));font-size:min(calc(3.9 * var(--qw)),calc(4 * var(--qh)))}
+.mitad.abajo .personal{margin-top:calc(2.6 * var(--qh));font-size:min(calc(5.4 * var(--qw)),calc(5.4 * var(--qh)))}
+.monograma{width:min(calc(30 * var(--qw)),calc(34 * var(--qh)));aspect-ratio:1;border-radius:50%;border:1px solid var(--oro);display:grid;place-items:center;position:relative}
 .monograma::before{content:"";position:absolute;inset:5%;border-radius:50%;border:.5px solid var(--oro-claro)}
-.monograma span{font:400 min(19cqw,21cqh)/1 var(--script);padding:0 .12em .1em}
-.f-tit{margin-top:4cqh;font:400 min(10cqw,11cqh)/1 var(--script);color:var(--ciruela)}
-.f-anio{margin-top:2.4cqh;font:500 min(3.4cqw,3.6cqh)/1 var(--serif);letter-spacing:.6em;padding-left:.6em;color:var(--oro)}
+.monograma span{font:400 min(calc(19 * var(--qw)),calc(21 * var(--qh)))/1 var(--script);padding:0 .12em .1em}
+.f-tit{margin-top:calc(4 * var(--qh));font:400 min(calc(10 * var(--qw)),calc(11 * var(--qh)))/1 var(--script);color:var(--ciruela)}
+.f-anio{margin-top:calc(2.4 * var(--qh));font:500 min(calc(3.4 * var(--qw)),calc(3.6 * var(--qh)))/1 var(--serif);letter-spacing:.6em;padding-left:.6em;color:var(--oro)}
 .desliza{position:absolute;z-index:4;left:0;right:0;bottom:calc(4.5svh + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px/1 var(--serif);letter-spacing:.34em;text-transform:uppercase;color:var(--ciruela-osc);opacity:0;transition:opacity .5s .3s;pointer-events:none}
 .desliza span{padding:10px 18px;border-radius:999px;background:rgba(250,246,240,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .desliza svg{width:22px;height:22px;animation:subir 1.6s ease-in-out infinite}
@@ -168,6 +161,7 @@ main{position:relative;overflow:hidden}
 /* RSVP */
 .rsvp h2{font:400 50px/1 var(--script);color:var(--ciruela)}
 .rsvp .sub{color:var(--tinta-suave);font-size:17px;font-style:italic;margin-top:10px}
+.rsvp .nota{margin-top:16px;font-size:15px;font-style:italic;color:var(--tinta-suave)}
 form{text-align:left;position:relative;z-index:2}
 .campo{margin-top:22px}
 .campo label,.campo .lbl{display:block;font:600 12px/1 var(--serif);letter-spacing:.28em;text-transform:uppercase;color:var(--tinta-suave);margin-bottom:10px}
@@ -241,24 +235,24 @@ footer a{color:inherit}
   </div>
 
   <article class="carta" id="carta" aria-label="Invitación de graduación">
-    <div class="hoja inf">
-      <div class="c-foto"><div class="marco"><img src="img/naye.webp" width="900" height="985" alt="Nayeli con toga y birrete de graduación" decoding="async"></div></div>
-      <p class="c-nombre foil">Nayeli Leiva Seron</p>
-      <p class="carrera">Bioquímica</p>
-      <p class="personal" id="personal"></p>
-    </div>
-    <div class="hoja sup" id="hojaSup">
-      <div class="cara dentro">
-        <img class="flor-c" src="img/flores.webp" width="700" height="700" alt="">
+    <div class="pagina" id="pagina">
+      <img class="flor-c" src="img/flores.webp" width="700" height="700" alt="">
+      <div class="mitad arriba">
         <span class="c-anio foil">2026</span>
         <h1 class="c-titulo">Mi Graduación</h1>
         <p class="c-acomp">Acompáñame a celebrar este gran logro<br>y el inicio de una nueva etapa<br>profesional de la Lic.</p>
       </div>
-      <div class="cara fuera" aria-hidden="true">
-        <div class="monograma"><span class="foil">N</span></div>
-        <p class="f-tit">Mi Graduación</p>
-        <p class="f-anio">2026</p>
+      <div class="mitad abajo">
+        <div class="c-foto"><div class="marco"><img src="img/naye.webp" width="900" height="985" alt="Nayeli con toga y birrete de graduación" decoding="async"></div></div>
+        <p class="c-nombre foil">Nayeli Leiva Seron</p>
+        <p class="carrera">Bioquímica</p>
+        <p class="personal" id="personal"></p>
       </div>
+    </div>
+    <div class="tapa" id="tapa" aria-hidden="true">
+      <div class="monograma"><span class="foil">N</span></div>
+      <p class="f-tit">Mi Graduación</p>
+      <p class="f-anio">2026</p>
     </div>
   </article>
 
@@ -296,14 +290,6 @@ footer a{color:inherit}
       <p class="dir" id="direccion"></p>
       <div class="botones">
         <a class="btn lleno" id="btnMaps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.5-7-11.5a7 7 0 0114 0C19 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
-        <a class="btn" id="btnWaze" target="_blank" rel="noopener">Waze</a>
-      </div>
-      <div class="botones" style="margin-top:10px">
-        <button class="btn" id="btnAgenda" aria-expanded="false" aria-controls="menuAgenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agendar la fecha</button>
-      </div>
-      <div class="menu-agenda" id="menuAgenda">
-        <a class="btn" id="btnGcal" target="_blank" rel="noopener">Google</a>
-        <button class="btn" id="btnIcs">iPhone / Outlook</button>
       </div>
     </div>
   </section>
@@ -314,49 +300,18 @@ footer a{color:inherit}
     <p class="frase rv">Quiero celebrar contigo<br>este día tan especial.<em>¡No faltes!</em></p>
   </section>
 
-  <!-- RSVP -->
+  <!-- CONFIRMACIÓN por WhatsApp (sin base de datos) -->
   <section class="seccion rsvp" id="confirmar">
     <img class="flor b" src="img/flores.webp" width="700" height="700" alt="" loading="lazy">
     <div class="tarjeta rv">
-      <form id="formRsvp" novalidate>
-        <div style="text-align:center">
-          <p class="etq">Confirmación</p>
-          <h2 id="rsvpTitulo" style="margin-top:12px">¿Me acompañas?</h2>
-          <p class="sub">Confírmame antes del 1 de diciembre</p>
-        </div>
-        <div class="campo" id="campoNombre">
-          <label for="fNombre">Tu nombre</label>
-          <input id="fNombre" name="nombre" autocomplete="name" required>
-        </div>
-        <div class="campo">
-          <span class="lbl" id="lblViene">¿Vienes?</span>
-          <div class="opciones" role="radiogroup" aria-labelledby="lblViene">
-            <input type="radio" name="viene" id="vSi" value="Sí" checked><label for="vSi">Ahí estaré</label>
-            <input type="radio" name="viene" id="vNo" value="No"><label for="vNo">No podré ir</label>
-          </div>
-        </div>
-        <div class="campo" id="campoCuantos">
-          <span class="lbl">¿Cuántos asistirán?</span>
-          <div class="pasos">
-            <button type="button" id="menos" aria-label="Uno menos">−</button>
-            <output id="cuantos" aria-live="polite">1</output>
-            <button type="button" id="mas" aria-label="Uno más">+</button>
-            <small id="paseInfo"></small>
-          </div>
-        </div>
-        <div class="campo">
-          <label for="fMensaje">Unas palabras para Naye</label>
-          <textarea id="fMensaje" name="mensaje" maxlength="400" placeholder="Opcional"></textarea>
-        </div>
-        <button class="btn lleno enviar" id="btnEnviar" type="submit">Enviar confirmación</button>
-        <p class="estado" id="estado" role="status"></p>
-      </form>
-      <div class="gracias" id="gracias" hidden>
-        <svg class="ok" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2 id="graciasTitulo">¡Gracias!</h2>
-        <p id="graciasTexto"></p>
-        <button class="btn" id="cambiar" type="button">Cambiar respuesta</button>
+      <p class="etq">Confirmación</p>
+      <h2 id="rsvpTitulo" style="margin-top:12px">¿Me acompañas?</h2>
+      <p class="sub">Confírmame antes del 1 de diciembre</p>
+      <div class="botones">
+        <a class="btn lleno" id="waSi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.7-1.2 2.2 2.2 0 00.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Ahí estaré</a>
+        <a class="btn" id="waNo" target="_blank" rel="noopener">No podré ir</a>
       </div>
+      <p class="nota">Se abre WhatsApp con el mensaje listo para enviar.</p>
     </div>
   </section>
 
@@ -374,48 +329,30 @@ footer a{color:inherit}
 <script>
 /* ===================== CONFIGURACIÓN ===================== */
 const CONFIG = {
-  scriptUrl: '',            // URL de la Web App de Apps Script. Vacío = modo demo.
+  whatsapp: '',             // número de Naye con código de país, solo dígitos (ej. '59171234567'). Vacío = WhatsApp deja elegir el contacto.
   musica: '',               // mp3 ligero (64–96 kbps). Vacío = sin botón de música.
   lugar: 'Quinta Jatun Wasi', direccion: '', lat: null, lng: null,
   inicio: '2026-12-04T20:00:00-04:00', fin: '2026-12-05T02:00:00-04:00',
   saludoGenerico: 'ti',
 };
-const DEMO = { demo1:{nombre:'Juan Pérez',pases:2}, demo2:{nombre:'Familia Rojas',pases:4} };
+const DEMO = { demo1:'Juan Pérez', demo2:'Familia Rojas' };   // enlaces de prueba ?i=demo1 / ?i=demo2
 
 /* ===================== INVITADO ===================== */
 const qs = new URLSearchParams(location.search);
 const codigo = (qs.get('i')||'').trim().toLowerCase();
-let invitado = { nombre:(qs.get('n')||'').trim(), pases:1, respuesta:null };
-const primerNombre = n => n.split(/\s+/)[0];
+const nombre = (qs.get('n') || DEMO[codigo] || '').trim();   // el enlace de cada invitado lleva ?n=Nombre
+const primerNombre = n => n.split(/[ ]+/)[0];
 const $ = id => document.getElementById(id);
-let cuantos = 1, maxPases = 1;
 
 function pintarInvitado(){
-  const n = invitado.nombre, para = $('paraNombre');
-  para.style.opacity = 0;
-  setTimeout(()=>{ para.textContent = n || CONFIG.saludoGenerico; para.style.fontSize = n.length > 13 ? 'clamp(36px,9.5vw,48px)' : ''; para.style.opacity = 1; }, 160);
-  $('personal').textContent = n ? `${primerNombre(n)}, quiero que estés ahí.` : '';
-  $('rsvpTitulo').textContent = n ? `${primerNombre(n)}, ¿me acompañas?` : '¿Me acompañas?';
-  $('campoNombre').hidden = !!(n && codigo);
-  if (n) $('fNombre').value = n;
-  maxPases = Math.max(1, +invitado.pases || 1);
-  $('paseInfo').textContent = codigo && n ? (maxPases>1 ? `Reservé ${maxPases} lugares para ti` : 'Reservé un lugar para ti') : '';
-  cuantos = Math.min(cuantos, maxPases); $('cuantos').textContent = cuantos;
-  if (invitado.respuesta) mostrarGracias(invitado.respuesta, true);
+  const para = $('paraNombre');
+  para.textContent = nombre || CONFIG.saludoGenerico;
+  para.style.fontSize = nombre.length > 13 ? 'clamp(36px,9.5vw,48px)' : '';
+  $('personal').textContent = nombre ? `${primerNombre(nombre)}, quiero que estés ahí.` : '';
+  $('rsvpTitulo').textContent = nombre ? `${primerNombre(nombre)}, ¿me acompañas?` : '¿Me acompañas?';
 }
-async function cargarInvitado(){
-  pintarInvitado();
-  if (!codigo) return;
-  try{
-    const data = CONFIG.scriptUrl
-      ? await (await fetch(`${CONFIG.scriptUrl}?i=${encodeURIComponent(codigo)}`)).json()
-      : (DEMO[codigo] ? {ok:true,...DEMO[codigo]} : {ok:false});
-    if (data && data.ok){ invitado = {...invitado, ...data}; pintarInvitado(); }
-  }catch(e){}
-}
-
 /* ===================== APERTURA: sobre → carta ===================== */
-const escena = $('escena'), frente = $('frente'), carta = $('carta'), hojaSup = $('hojaSup'), escenario = $('escenario'),
+const escena = $('escena'), frente = $('frente'), carta = $('carta'), tapa = $('tapa'), pagina = $('pagina'), escenario = $('escenario'),
       pegado = $('pegado'), desliza = $('desliza'), desenfoque = $('desenfoque'),
       video = $('intro'), audio = $('audio'), btnMusica = $('musica');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -436,7 +373,7 @@ function pintar(p){
   // 2) se centra, todavía doblada; el sobre se va
   const s1 = Math.min(.86*vw/cw, .62*vh/(ch/2));
   s = mez(s,s1,b); x = mez(x,vw/2,b); y = mez(y, vh/2 - ch/2*s1/2, b);
-  // 3) se despliega
+  // 3) se da la vuelta (centrada)
   const s2 = Math.min(s1, .9*vh/ch);
   s = mez(s,s2,c); y = mez(y, vh/2, c);
   // 4) crece hasta ser la página
@@ -445,7 +382,11 @@ function pintar(p){
   carta.style.setProperty('--s', (1-d).toFixed(3));
   const luz = mez(1, .9, 1 - (a*.5 + b*.5));          // dentro del sobre la carta está en sombra
   carta.style.filter = luz < .999 ? `brightness(${luz.toFixed(3)}) sepia(${((1-luz)*2.6).toFixed(3)})` : 'none';
-  hojaSup.style.transform = `translateZ(1px) rotateX(${(-180*(1-c)).toFixed(2)}deg)`;
+  // 3) se da la vuelta: la tapa gira hasta quedar de canto; ahí aparece la página y termina el giro mientras se extiende
+  const g1 = cl(c*2), g2 = cl(c*2-1);
+  tapa.style.transform = `rotateY(${(g1*90).toFixed(2)}deg)`; tapa.style.visibility = c < .5 ? 'visible' : 'hidden';
+  pagina.style.transform = `rotateY(${(-90 + g2*90).toFixed(2)}deg)`; pagina.style.visibility = c >= .5 ? 'visible' : 'hidden';
+  pagina.style.clipPath = g2 < 1 ? `inset(${(50*(1-suave(g2))).toFixed(2)}% 0 0 0)` : 'none';
   carta.classList.toggle('fija', p >= .999);
   const sobreY = baja + b*vh, op = 1 - tramo(p,.38,.52);
   const mask = sobreY > .5 ? `linear-gradient(transparent, #000 ${Math.min(.16*vh, sobreY*1.6)}px)` : 'none';
@@ -508,61 +449,23 @@ function tic(){
 }
 tic(); setInterval(tic,1000);
 
-/* ===================== MAPA Y CALENDARIO ===================== */
+/* ===================== CÓMO LLEGAR ===================== */
 (function(){
   const q = encodeURIComponent(CONFIG.lugar + (CONFIG.direccion?', '+CONFIG.direccion:''));
   const ll = CONFIG.lat!=null ? `${CONFIG.lat},${CONFIG.lng}` : null;
   $('btnMaps').href = ll ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://www.google.com/maps/search/?api=1&query=${q}`;
-  $('btnWaze').href = ll ? `https://waze.com/ul?ll=${ll}&navigate=yes` : `https://waze.com/ul?q=${q}&navigate=yes`;
   $('direccion').textContent = CONFIG.direccion;
-  const z = iso => new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const titulo = 'Graduación de Nayeli Leiva Seron 🎓', detalle = 'Fiesta de graduación en Bioquímica. ¡No faltes!';
-  $('btnGcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${z(CONFIG.inicio)}/${z(CONFIG.fin)}&location=${encodeURIComponent(CONFIG.lugar)}&details=${encodeURIComponent(detalle)}`;
-  $('btnAgenda').addEventListener('click',e=>{ const ab = $('menuAgenda').classList.toggle('abierto'); e.currentTarget.setAttribute('aria-expanded',ab); });
-  $('btnIcs').addEventListener('click',()=>{
-    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//IBI Technology//Invitacion//ES','BEGIN:VEVENT','UID:grad-nayeli-20261204@ibitechnology',
-      `DTSTAMP:${z(new Date().toISOString())}`,`DTSTART:${z(CONFIG.inicio)}`,`DTEND:${z(CONFIG.fin)}`,`SUMMARY:${titulo}`,`LOCATION:${CONFIG.lugar}`,`DESCRIPTION:${detalle}`,
-      'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:Graduación de Naye','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download = 'graduacion-nayeli.ics'; a.click();
-  });
 })();
 
-/* ===================== CONFIRMACIÓN ===================== */
-const form = $('formRsvp'), viene = () => form.viene.value === 'Sí';
-form.addEventListener('change',()=>{ $('campoCuantos').hidden = !viene(); });
-$('menos').onclick = ()=>{ cuantos = Math.max(1,cuantos-1); $('cuantos').textContent = cuantos; };
-$('mas').onclick = ()=>{ const tope = codigo && invitado.nombre ? maxPases : 10; cuantos = Math.min(tope,cuantos+1); $('cuantos').textContent = cuantos; };
-function mostrarGracias(r, previa){
-  form.hidden = true; $('gracias').hidden = false;
-  const n = primerNombre(r.nombre || invitado.nombre || '');
-  if (r.viene === 'Sí'){
-    $('graciasTitulo').textContent = n ? `¡Gracias, ${n}!` : '¡Gracias!';
-    $('graciasTexto').textContent = `${previa?'Ya confirmaste':'Confirmaste'} ${r.cuantos>1? r.cuantos+' asistentes':'tu asistencia'}. Te espero el viernes 4 de diciembre.`;
-  } else {
-    $('graciasTitulo').textContent = n ? `Te voy a extrañar, ${n}` : 'Te voy a extrañar';
-    $('graciasTexto').textContent = 'Gracias por avisarme. ¡Celebramos en otra ocasión!';
-  }
-}
-$('cambiar').onclick = ()=>{ $('gracias').hidden = true; form.hidden = false; };
-form.addEventListener('submit', async e=>{
-  e.preventDefault();
-  const nombre = invitado.nombre && codigo ? invitado.nombre : $('fNombre').value.trim();
-  if (!nombre){ $('estado').textContent = 'Escribe tu nombre, por favor.'; $('fNombre').focus(); return; }
-  const r = { i:codigo, nombre, viene:form.viene.value, cuantos:viene()?cuantos:0, mensaje:$('fMensaje').value.trim() };
-  const btn = $('btnEnviar'); btn.disabled = true; btn.textContent = 'Enviando…'; $('estado').textContent = '';
-  try{
-    if (CONFIG.scriptUrl){
-      const j = await (await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r)})).json();
-      if (!j.ok) throw new Error(j.error||'error');
-    } else await new Promise(ok=>setTimeout(ok,700));
-    try{ localStorage.setItem('rsvp-naye-'+(codigo||'general'), JSON.stringify(r)); }catch(_){}
-    invitado.respuesta = r; mostrarGracias(r,false);
-  }catch(err){ $('estado').textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.'; }
-  finally{ btn.disabled = false; btn.textContent = 'Enviar confirmación'; }
-});
-try{ const prev = JSON.parse(localStorage.getItem('rsvp-naye-'+(codigo||'general'))); if (prev) invitado.respuesta = prev; }catch(_){}
+/* ===================== CONFIRMACIÓN POR WHATSAPP ===================== */
+(function(){
+  const quien = nombre ? `Soy ${primerNombre(nombre)}. ` : '';
+  const wa = texto => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
+  $('waSi').href = wa(`¡Hola Naye! 🎓 ${quien}Confirmo que ahí estaré en tu fiesta de graduación el viernes 4 de diciembre. ¡Felicidades!`);
+  $('waNo').href = wa(`¡Hola Naye! ${quien}Lamentablemente no podré ir a tu fiesta de graduación. ¡Muchas felicidades! 🎓`);
+})();
 
-cargarInvitado();
+pintarInvitado();
 const h = location.hash.match(/^#(abierta|p=([0-9.]+))$/);   // atajo para capturas: #abierta o #p=0.5
 if (h){ document.body.classList.add('rapido'); abierto = true; escena.classList.add('reproduciendo'); preparar();
   const p = h[2] ? +h[2] : 1; alScroll = ()=>pintar(p); pintar(p); }   // pinta el estado sin desplazar (las capturas headless no respetan el scroll)
