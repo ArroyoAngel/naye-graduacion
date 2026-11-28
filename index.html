@@ -36,13 +36,60 @@ img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 [hidden]{display:none!important}
 
-/* ============ PORTADA (escena fotográfica) ============ */
-#portada{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:#E9DFD2}
-#portada::before{content:"";position:absolute;inset:-40px;background:url(img/portada.webp) center/cover;filter:blur(30px) brightness(1.02);opacity:.9}
-.escena{position:relative;height:100svh;aspect-ratio:9/16;flex:none;transform-origin:50% 60%;will-change:transform}
-.escena img,.escena video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* ============ ESCENARIO: sobre → carta (scroll) ============ */
+:root{--cw:min(100vw, 50svh)}
+#escenario{position:relative;height:100svh}
+#escenario.abierto{height:440svh}
+.pegado{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1800px}
+.desenfoque{position:absolute;inset:-40px;background:url(img/portada.webp) center/cover;filter:blur(30px) brightness(1.02);opacity:.9}
+.escena{position:absolute;z-index:1;top:0;left:50%;height:100svh;aspect-ratio:9/16;margin-left:calc(100svh * -9 / 32);will-change:transform}
+.escena > img,.escena video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .escena video{opacity:0;transition:opacity .25s}
 .escena.reproduciendo video{opacity:1}
+.escena .vacio,.escena.frente{opacity:0;transition:opacity .5s}
+.listo .escena .vacio,.listo .escena.frente{opacity:1}
+.escena.frente{z-index:3;pointer-events:none}
+.escena.frente > img{inset:auto;left:12.2222%;top:53.125%;width:71.1111%;height:35.9375%}
+/* la carta: doblada en dos; la mitad de arriba se despliega */
+.carta{position:absolute;z-index:2;left:50%;top:50%;width:var(--cw);height:100svh;margin:calc(100svh / -2) 0 0 calc(var(--cw) / -2);transform-style:preserve-3d;opacity:0;pointer-events:none;--s:1}
+.listo .carta{opacity:1;transition:opacity .5s}
+.carta.fija{pointer-events:auto}
+.hoja{position:absolute;left:0;width:100%;height:50%;transform-style:preserve-3d}
+.hoja.inf{top:50%}
+.hoja.sup{top:0;transform-origin:50% 100%;transform:translateZ(1px) rotateX(-180deg)}
+.hoja.inf,.cara{container-type:size;overflow:hidden;background:linear-gradient(rgba(239,229,215,.5),rgba(239,229,215,.5)),url(img/papel.webp) center/cover;box-shadow:0 26px 60px -24px rgba(60,25,40,calc(.5 * var(--s))),0 2px 6px rgba(60,25,40,calc(.12 * var(--s)))}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cara.fuera{transform:rotateX(180deg)}
+.hoja.inf::before,.cara::before{content:"";position:absolute;inset:3.2cqw;border:1px solid var(--oro-claro);pointer-events:none}
+.hoja.inf::before{top:0}.cara.dentro::before{bottom:0}
+.hoja.inf::after{content:"";position:absolute;left:0;right:0;top:0;height:5cqh;background:linear-gradient(rgba(90,55,45,.13),transparent);pointer-events:none}
+.cara.dentro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4cqh;background:linear-gradient(transparent,rgba(90,55,45,.08));pointer-events:none}
+.cara.dentro,.hoja.inf,.cara.fuera{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cara.dentro{justify-content:flex-end;padding:0 8cqw 7cqh}
+.hoja.inf{justify-content:flex-start;padding:7cqh 8cqw 0}
+.flor-c{position:absolute;left:-14cqw;top:-8cqh;width:min(56cqw,300px);pointer-events:none}
+.c-anio{display:block;font:300 min(40cqw,38cqh)/.8 var(--serif);letter-spacing:-.03em;opacity:.55}
+.c-titulo{font:400 min(16cqw,15cqh)/1 var(--script);color:var(--ciruela);margin-top:-.55em;white-space:nowrap;position:relative}
+.c-acomp{margin-top:6cqh;font:italic 400 min(5.2cqw,5.6cqh)/1.5 var(--serif);color:var(--tinta)}
+.c-foto{position:relative;width:min(42cqw,40cqh)}
+.c-foto .marco{position:relative;aspect-ratio:3/3.7;padding:2.4cqw;border:1px solid var(--oro-claro);border-radius:999px 999px 8px 8px}
+.c-foto .marco::before{content:"";position:absolute;inset:1cqw;border:1px solid var(--oro);border-radius:999px 999px 6px 6px;opacity:.6}
+.c-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:999px 999px 4px 4px}
+.c-nombre{font:400 min(12.5cqw,12cqh)/1.15 var(--script);margin-top:3.5cqh;padding:0 .1em}
+.hoja.inf .carrera{margin-top:1cqh;font-size:min(3.9cqw,4cqh)}
+.hoja.inf .personal{margin-top:2.6cqh;font-size:min(5.4cqw,5.4cqh)}
+.cara.fuera{justify-content:center;padding-top:16cqh}
+.monograma{width:min(30cqw,34cqh);aspect-ratio:1;border-radius:50%;border:1px solid var(--oro);display:grid;place-items:center;position:relative}
+.monograma::before{content:"";position:absolute;inset:5%;border-radius:50%;border:.5px solid var(--oro-claro)}
+.monograma span{font:400 min(19cqw,21cqh)/1 var(--script);padding:0 .12em .1em}
+.f-tit{margin-top:4cqh;font:400 min(10cqw,11cqh)/1 var(--script);color:var(--ciruela)}
+.f-anio{margin-top:2.4cqh;font:500 min(3.4cqw,3.6cqh)/1 var(--serif);letter-spacing:.6em;padding-left:.6em;color:var(--oro)}
+.desliza{position:absolute;z-index:4;left:0;right:0;bottom:calc(4.5svh + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px/1 var(--serif);letter-spacing:.34em;text-transform:uppercase;color:var(--ciruela-osc);opacity:0;transition:opacity .5s .3s;pointer-events:none}
+.desliza span{padding:10px 18px;border-radius:999px;background:rgba(250,246,240,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.desliza svg{width:22px;height:22px;animation:subir 1.6s ease-in-out infinite}
+@keyframes subir{0%,100%{transform:translateY(4px);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+.listo .desliza{opacity:1}
+.listo .desliza.ido{opacity:0;transition-delay:0s}
 .saludo{position:absolute;left:max(8%,calc((100% - 100vw)/2 + 22px));right:max(8%,calc((100% - 100vw)/2 + 22px));top:9%;text-align:center;transition:opacity .6s,transform .6s}
 .escena.reproduciendo .saludo,.escena.reproduciendo .indica{opacity:0;transform:translateY(-10px)}
 .saludo .para{font:500 13px/1 var(--serif);letter-spacing:.42em;text-transform:uppercase;color:var(--tinta-suave)}
@@ -173,13 +220,16 @@ footer a{color:inherit}
 </head>
 <body class="cerrado">
 
-<!-- ============ PORTADA ============ -->
-<section id="portada" aria-label="Invitación cerrada">
+<!-- ============ ESCENARIO: sobre → carta ============ -->
+<section id="escenario" aria-label="Invitación">
+ <div class="pegado" id="pegado">
+  <div class="desenfoque" id="desenfoque"></div>
   <div class="escena" id="escena">
     <img src="img/portada.webp" width="720" height="1280" alt="Sobre ciruela sellado con lacre rosado con un birrete y la letra N">
     <video id="intro" muted playsinline preload="metadata" poster="img/portada.webp" aria-hidden="true">
       <source src="img/apertura.mp4" type="video/mp4">
     </video>
+    <img class="vacio" src="img/sobre-vacio.webp" width="720" height="1280" alt="" decoding="async">
     <div class="saludo">
       <p class="para">Para</p>
       <p class="nombre-inv" id="paraNombre">ti</p>
@@ -189,25 +239,35 @@ footer a{color:inherit}
     <button class="sello" id="sello" aria-label="Romper el sello y abrir la invitación"></button>
     <p class="indica"><span>Toca el sello para abrir</span></p>
   </div>
+
+  <article class="carta" id="carta" aria-label="Invitación de graduación">
+    <div class="hoja inf">
+      <div class="c-foto"><div class="marco"><img src="img/naye.webp" width="900" height="985" alt="Nayeli con toga y birrete de graduación" decoding="async"></div></div>
+      <p class="c-nombre foil">Nayeli Leiva Seron</p>
+      <p class="carrera">Bioquímica</p>
+      <p class="personal" id="personal"></p>
+    </div>
+    <div class="hoja sup" id="hojaSup">
+      <div class="cara dentro">
+        <img class="flor-c" src="img/flores.webp" width="700" height="700" alt="">
+        <span class="c-anio foil">2026</span>
+        <h1 class="c-titulo">Mi Graduación</h1>
+        <p class="c-acomp">Acompáñame a celebrar este gran logro<br>y el inicio de una nueva etapa<br>profesional de la Lic.</p>
+      </div>
+      <div class="cara fuera" aria-hidden="true">
+        <div class="monograma"><span class="foil">N</span></div>
+        <p class="f-tit">Mi Graduación</p>
+        <p class="f-anio">2026</p>
+      </div>
+    </div>
+  </article>
+
+  <div class="escena frente" id="frente" aria-hidden="true"><img src="img/bolsillo.webp" width="512" height="460" alt=""></div>
+  <p class="desliza" id="desliza" aria-hidden="true"><span>Desliza para sacar la carta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 14l6-6 6 6"/></svg></p>
+ </div>
 </section>
 
 <main id="contenido" aria-hidden="true">
-  <!-- HERO -->
-  <section class="seccion hero">
-    <img class="flor a" src="img/flores.webp" width="700" height="700" alt="" loading="lazy">
-    <div class="titulo rv">
-      <span class="anio foil">2026</span>
-      <h1>Mi Graduación</h1>
-    </div>
-    <div class="foto rv d1">
-      <div class="marco"><img class="retrato" src="img/naye.webp" width="900" height="985" alt="Nayeli con toga y birrete de graduación" loading="lazy"></div>
-      <img class="flor-foto" src="img/flores.webp" width="700" height="700" alt="" loading="lazy">
-    </div>
-    <p class="acomp rv">Acompáñame a celebrar este gran logro<br>y el inicio de una nueva etapa profesional de la Lic.</p>
-    <p class="nombre foil rv d1">Nayeli Leiva Seron</p>
-    <p class="carrera rv d2">Bioquímica</p>
-    <p class="personal rv d3" id="personal"></p>
-  </section>
 
   <!-- FECHA -->
   <section class="seccion fecha">
@@ -354,35 +414,74 @@ async function cargarInvitado(){
   }catch(e){}
 }
 
-/* ===================== APERTURA ===================== */
-const escena = $('escena'), video = $('intro'), audio = $('audio'), btnMusica = $('musica'), portada = $('portada');
+/* ===================== APERTURA: sobre → carta ===================== */
+const escena = $('escena'), frente = $('frente'), carta = $('carta'), hojaSup = $('hojaSup'), escenario = $('escenario'),
+      pegado = $('pegado'), desliza = $('desliza'), desenfoque = $('desenfoque'),
+      video = $('intro'), audio = $('audio'), btnMusica = $('musica');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let abierto = false;
-// precarga el video cuando la portada ya se pintó
+let abierto = false, listo = false;
 addEventListener('load', ()=>{ video.preload = 'auto'; video.load(); });
 
-function entrar(){
+const cl = (v,a=0,b=1)=>Math.min(b,Math.max(a,v)), tramo = (p,a,b)=>cl((p-a)/(b-a)),
+      suave = t=>t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2, mez = (a,b,t)=>a+(b-a)*t;
+const FOTO = { x:150, y:636, w:372 };   // dónde está la carta en el último cuadro del video (px de 720×1280)
+
+function pintar(p){
+  const vw = innerWidth, vh = pegado.clientHeight, k = vh/1280, Ex = (vw - 720*k)/2;
+  const cw = carta.offsetWidth, ch = carta.offsetHeight;
+  const a = suave(tramo(p,0,.34)), b = suave(tramo(p,.34,.52)), c = suave(tramo(p,.52,.8)), d = suave(tramo(p,.8,1));
+  // 1) la carta sale del sobre (el sobre baja un poco, la carta sube)
+  const baja = .18*vh*a, s0 = FOTO.w*k/cw, R = ch/2*s0 + .03*vh;
+  let s = s0, x = Ex + FOTO.x*k + s0*cw/2, y = FOTO.y*k + baja - a*R;
+  // 2) se centra, todavía doblada; el sobre se va
+  const s1 = Math.min(.86*vw/cw, .62*vh/(ch/2));
+  s = mez(s,s1,b); x = mez(x,vw/2,b); y = mez(y, vh/2 - ch/2*s1/2, b);
+  // 3) se despliega
+  const s2 = Math.min(s1, .9*vh/ch);
+  s = mez(s,s2,c); y = mez(y, vh/2, c);
+  // 4) crece hasta ser la página
+  s = mez(s,1,d); x = mez(x,vw/2,d); y = mez(y,vh/2,d);
+  carta.style.transform = `translate(${x-vw/2}px,${y-vh/2}px) scale(${s})`;
+  carta.style.setProperty('--s', (1-d).toFixed(3));
+  const luz = mez(1, .9, 1 - (a*.5 + b*.5));          // dentro del sobre la carta está en sombra
+  carta.style.filter = luz < .999 ? `brightness(${luz.toFixed(3)}) sepia(${((1-luz)*2.6).toFixed(3)})` : 'none';
+  hojaSup.style.transform = `translateZ(1px) rotateX(${(-180*(1-c)).toFixed(2)}deg)`;
+  carta.classList.toggle('fija', p >= .999);
+  const sobreY = baja + b*vh, op = 1 - tramo(p,.38,.52);
+  const mask = sobreY > .5 ? `linear-gradient(transparent, #000 ${Math.min(.16*vh, sobreY*1.6)}px)` : 'none';
+  for (const el of [escena, frente]){ el.style.transform = `translateY(${sobreY}px)`; el.style.opacity = op; }
+  escena.style.webkitMaskImage = escena.style.maskImage = mask;
+  desenfoque.style.opacity = .9*op; desenfoque.style.transform = `translateY(${sobreY}px)`;
+  desliza.classList.toggle('ido', p > .02);
+}
+let pendiente = false;
+function alScroll(){
+  pendiente = false; if (!listo) return;
+  const tot = escenario.offsetHeight - pegado.clientHeight;
+  pintar(cl(-escenario.getBoundingClientRect().top / tot));
+}
+const pedir = ()=>{ if (!pendiente){ pendiente = true; requestAnimationFrame(alScroll); } };
+addEventListener('scroll', pedir, {passive:true});
+addEventListener('resize', pedir);
+
+function preparar(){            // el sobre ya está abierto: aparece la carta real, lista para deslizar
+  if (listo) return; listo = true;
+  escenario.classList.add('abierto');
   document.body.classList.remove('cerrado');
   $('contenido').removeAttribute('aria-hidden');
-  scrollTo(0,0);
-  revelar(); // el contenido empieza a aparecer debajo mientras el sobre se disuelve
-  const d = reduce ? 1 : 1600, ease = 'cubic-bezier(.45,0,.25,1)';
-  escena.animate([{transform:'scale(1)',filter:'blur(0)'},{transform:'scale(1.06)',filter:'blur(0)',offset:.4},{transform:'scale(1.12)',filter:'blur(6px)'}],{duration:d,easing:ease,fill:'forwards'});
-  const fade = portada.animate([{opacity:1},{opacity:0}],{duration:d,easing:ease,fill:'forwards'});
-  fade.finished.then(()=>portada.remove());
+  pintar(0);
+  pegado.classList.add('listo');
+  revelar();
 }
 function abrir(){
   if (abierto) return; abierto = true;
   if (CONFIG.musica){ audio.src = CONFIG.musica; audio.play().then(()=>{btnMusica.hidden=false;btnMusica.classList.add('suena')}).catch(()=>{btnMusica.hidden=false}); }
   escena.classList.add('reproduciendo');
-  if (reduce) return entrar();
-  let salio = false; const salir = ()=>{ if(!salio){ salio = true; entrar(); } };
-  video.addEventListener('ended', salir, {once:true});
-  video.addEventListener('timeupdate', ()=>{ if (video.duration && video.currentTime > video.duration - 1.5) salir(); /* se disuelve mientras el sobre aún se mueve */ });
-  video.play().catch(()=>{ // sin video: cruza a la foto del sobre abierto
-    const img = escena.querySelector('img'); img.src = 'img/portada-abierta.webp'; setTimeout(salir, 500);
-  });
-  setTimeout(salir, 9000); // seguro por si el video se atasca
+  if (reduce) return preparar();
+  let hecho = false; const fin = ()=>{ if (!hecho){ hecho = true; preparar(); } };
+  video.addEventListener('ended', fin, {once:true});
+  video.play().catch(fin);
+  setTimeout(fin, 8000);        // seguro por si el video se atasca
 }
 $('sello').addEventListener('click', abrir);
 btnMusica.addEventListener('click',()=>{
@@ -464,7 +563,9 @@ form.addEventListener('submit', async e=>{
 try{ const prev = JSON.parse(localStorage.getItem('rsvp-naye-'+(codigo||'general'))); if (prev) invitado.respuesta = prev; }catch(_){}
 
 cargarInvitado();
-if (location.hash === '#abierta'){ document.body.classList.add('rapido'); abierto = true; portada.remove(); document.body.classList.remove('cerrado'); $('contenido').removeAttribute('aria-hidden'); }
+const h = location.hash.match(/^#(abierta|p=([0-9.]+))$/);   // atajo para capturas: #abierta o #p=0.5
+if (h){ document.body.classList.add('rapido'); abierto = true; escena.classList.add('reproduciendo'); preparar();
+  const p = h[2] ? +h[2] : 1; alScroll = ()=>pintar(p); pintar(p); }   // pinta el estado sin desplazar (las capturas headless no respetan el scroll)
 </script>
 </body>
 </html>
