@@ -414,6 +414,27 @@ function preparar(){            // el sobre ya está abierto: aparece la carta r
   pintar(0);
   pegado.classList.add('listo');
   revelar();
+  if (!reduce && !location.hash) programarAuto();
+}
+
+// Si nadie desliza, la carta sale sola; cualquier toque devuelve el control a la persona.
+let autoActivo = false, autoTimer = 0;
+function programarAuto(){
+  const cancelar = ()=>{ clearTimeout(autoTimer); autoActivo = false; };
+  ['touchstart','wheel','mousedown','keydown'].forEach(ev=>addEventListener(ev, cancelar, {passive:true, once:true}));
+  autoTimer = setTimeout(()=>{
+    if (scrollY > 5) return;                       // ya empezó a deslizar
+    const fin = escenario.offsetHeight - pegado.clientHeight, dur = 6500, t0 = performance.now();
+    const curva = t => -(Math.cos(Math.PI*t) - 1)/2;
+    autoActivo = true;
+    const paso = ahora => {
+      if (!autoActivo) return;
+      const t = Math.min(1, (ahora - t0)/dur);
+      scrollTo(0, fin*curva(t));
+      if (t < 1) requestAnimationFrame(paso); else autoActivo = false;
+    };
+    requestAnimationFrame(paso);
+  }, 2200);
 }
 function abrir(){
   if (abierto) return; abierto = true;
