@@ -7,9 +7,9 @@
 <meta name="description" content="Te invito a celebrar mi graduación en Bioquímica. Viernes 4 de diciembre, 20:00, Quinta Jatun Wasi.">
 <meta name="theme-color" content="#EFE6DA">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://arroyoangel.github.io/naye-graduacion/">
 <meta property="og:title" content="Nayeli te invita a su graduación 🎓">
 <meta property="og:description" content="Viernes 4 de diciembre · 20:00 · Quinta Jatun Wasi">
+<meta property="og:url" content="https://arroyoangel.github.io/naye-graduacion/">
 <meta property="og:image" content="https://arroyoangel.github.io/naye-graduacion/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .saludo .linea{width:64px;height:1px;background:var(--oro);margin:16px auto}
 .saludo .invita{font:italic 400 clamp(19px,5.2vw,23px)/1.4 var(--serif);color:var(--tinta)}
 .saludo .invita b{display:block;font:500 clamp(13px,3.6vw,15px)/1.6 var(--serif);font-style:normal;letter-spacing:.34em;text-transform:uppercase;color:var(--ciruela);margin-top:6px}
-.sello{position:absolute;left:47.3%;top:72.6%;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;-webkit-tap-highlight-color:transparent}
+.sello{position:absolute;left:48.3%;top:70.7%;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;-webkit-tap-highlight-color:transparent}
 .sello::before,.sello::after{content:"";position:absolute;inset:-10%;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);animation:onda 2.4s ease-out infinite}
 .sello::after{animation-delay:1.2s}
 @keyframes onda{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.6);opacity:0}}
@@ -364,9 +364,12 @@ addEventListener('load', ()=>{ video.preload = 'auto'; video.load(); });
 function entrar(){
   document.body.classList.remove('cerrado');
   $('contenido').removeAttribute('aria-hidden');
-  const zoom = escena.animate([{transform:'scale(1)'},{transform:'scale(2.4) translateY(-6%)'}],{duration:reduce?1:1100,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'});
-  const fade = portada.animate([{opacity:1},{opacity:0}],{duration:reduce?1:700,delay:reduce?0:450,easing:'ease-in',fill:'forwards'});
-  fade.finished.then(()=>{ portada.remove(); scrollTo(0,0); revelar(); });
+  scrollTo(0,0);
+  revelar(); // el contenido empieza a aparecer debajo mientras el sobre se disuelve
+  const d = reduce ? 1 : 1600, ease = 'cubic-bezier(.45,0,.25,1)';
+  escena.animate([{transform:'scale(1)',filter:'blur(0)'},{transform:'scale(1.06)',filter:'blur(0)',offset:.4},{transform:'scale(1.12)',filter:'blur(6px)'}],{duration:d,easing:ease,fill:'forwards'});
+  const fade = portada.animate([{opacity:1},{opacity:0}],{duration:d,easing:ease,fill:'forwards'});
+  fade.finished.then(()=>portada.remove());
 }
 function abrir(){
   if (abierto) return; abierto = true;
@@ -375,7 +378,7 @@ function abrir(){
   if (reduce) return entrar();
   let salio = false; const salir = ()=>{ if(!salio){ salio = true; entrar(); } };
   video.addEventListener('ended', salir, {once:true});
-  video.addEventListener('timeupdate', ()=>{ if (video.duration && video.currentTime > video.duration - .35) salir(); });
+  video.addEventListener('timeupdate', ()=>{ if (video.duration && video.currentTime > video.duration - 1.5) salir(); /* se disuelve mientras el sobre aún se mueve */ });
   video.play().catch(()=>{ // sin video: cruza a la foto del sobre abierto
     const img = escena.querySelector('img'); img.src = 'img/portada-abierta.webp'; setTimeout(salir, 500);
   });
